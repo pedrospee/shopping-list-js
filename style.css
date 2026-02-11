@@ -1,0 +1,248 @@
+/* Remove margens e paddings padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f5c518; 
+    color: #1a1a1a;            
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* BOTÃO VOLTAR */
+  .top-bar {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  .back-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .back-button:hover {
+    color: #000;
+  }
+
+
+  /* LOGO */
+  .logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 60px;
+    color: #000;
+    letter-spacing: -1px;
+    margin-top: 8rem;
+    margin-bottom: 10rem;
+    user-select: none;
+  }
+
+
+  .card {
+    width: 100%;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Título da lista */
+  .list-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+  }
+
+
+  .input-area {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  #item-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #f9f9f7;
+    font-size: 14px;
+    color: #1a1a1a;
+    outline: none;
+    transition: box-shadow 0.2s;
+  }
+  #item-input::placeholder {
+    color: #999;
+  }
+  #item-input:focus {
+    box-shadow: 0 0 0 2px rgba(245, 197, 24, 0.5);
+  }
+
+  /* Botão de adicionar */
+  .add-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background-color: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .add-button:hover {
+    opacity: 0.85;
+  }
+  .add-button:active {
+    transform: scale(0.98);
+  }
+
+  /*  MENSAGEM DE ERRO */
+  .error-message {
+    color: #c0392b;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: -16px;
+    margin-bottom: 16px;
+    display: none; /* Oculta por padrão */
+  }
+  /* Classe para mostrar o erro */
+  .error-message.visible {
+    display: block;
+  }
+
+
+  .shopping-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Cada item da lista */
+  .shopping-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid #e8e8e4;
+    border-radius: 12px;
+    background-color: #fafaf7;
+    transition: opacity 0.3s;
+  }
+
+  /* Item concluído: texto riscado e opacidade reduzida */
+  .shopping-item.checked {
+    opacity: 0.45;
+  }
+  .shopping-item.checked .item-name {
+    text-decoration: line-through;
+  }
+
+  /* Checkbox personalizado */
+  .shopping-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #1a1a1a;
+    flex-shrink: 0;
+  }
+
+  /* Nome do item */
+  .item-name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+    transition: text-decoration 0.2s;
+  }
+
+  /* Botão de remover */
+  .remove-button {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+  }
+  .remove-button:hover {
+    color: #c0392b;
+  }
+
+
+  .empty-message {
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+    padding: 32px 0;
+  }
+
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* Toast visível */
+  .toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  /* RESPONSIVIDADE (MOBILE) */
+  @media (max-width: 600px) {
+    .logo {
+      font-size: 40px;
+    }
+    .card {
+      padding: 20px;
+    }
+    /* No mobile, input e botão ficam empilhados */
+    .input-area {
+      flex-direction: column;
+    }
+    .add-button {
+      justify-content: center;
+    }
+  }

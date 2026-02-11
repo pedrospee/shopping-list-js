@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&LIST - Lista de Compras</title>
+  <meta name="description" content="Aplicação simples de lista de compras" />
+  <!-- Fonte Archivo Black para a logo -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Arquivo CSS separado -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Logo -->
+    <h1 class="logo">&amp;LIST</h1>
+    <div class="card">
+
+        <!-- Botão Voltar -->
+        <div class="top-bar">
+            <button class="back-button">
+
+              <!-- Seta simples usando SVG -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5"></path>
+                <path d="M12 19l-7-7 7-7"></path>
+              </svg>
+              Voltar
+            </button>
+          </div>
+
+      <!-- Título da lista -->
+      <h2 class="list-title">Lista de Compras</h2>
+      <!-- Área de input para adicionar itens -->
+      <div class="input-area">
+        <input
+          type="text"
+          id="item-input"
+          placeholder="Adicione um novo item"
+        />
+        <button id="add-button" class="add-button">
+          <!-- Ícone de "+" -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Adicionar item
+        </button>
+      </div>
+      
+      <!-- Mensagem de erro (oculta por padrão) -->
+      <p id="error-message" class="error-message"></p>
+      <!-- Lista de itens -->
+      <ul id="shopping-list" class="shopping-list">
+        <!-- Os itens pré-cadastrados serão inseridos via JavaScript -->
+      </ul>
+    </div>
+  </div>
+  <!-- Alerta de remoção (oculto por padrão) -->
+  <div id="toast" class="toast">O item foi removido da lista</div>
+  <!-- Arquivo JavaScript separado -->
+  <script src="script.js"></script>
+</body>
+</html>
